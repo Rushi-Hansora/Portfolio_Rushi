@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b080c"/>
+      <stop offset="50%" stop-color="#140d21"/>
+      <stop offset="100%" stop-color="#0c0a10"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="28%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#aa42ff" stop-opacity="0.4"/>
+      <stop offset="60%" stop-color="#7f40ff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b080c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#c2a4ff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg2)"/>
+  <rect width="1280" height="720" fill="url(#grid2)"/>
+  <rect width="1280" height="720" fill="url(#glow2)"/>
+
+  <rect x="64" y="54" width="248" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#c2a4ff" stroke-opacity="0.35"/>
+  <circle cx="88" cy="72" r="5" fill="#c2a4ff"/>
+  <text x="104" y="77" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">SERVERLESS MLOPS · TERRAFORM</text>
+  <text x="1216" y="77" text-anchor="end" fill="#c2a4ff" fill-opacity="0.7" font-family="monospace" font-size="13">ARCHITECTURE DIAGRAM</text>
+
+  <text x="64" y="150" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="700" letter-spacing="-0.5">Automated Serverless Model Deployment</text>
+  <text x="64" y="186" fill="#adacac" font-family="system-ui, sans-serif" font-size="20">Zero-key GitHub OIDC CI/CD pipeline for containerized Random Forest churn inference</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(64, 240)">
+    <rect width="256" height="230" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#c2a4ff" stroke-opacity="0.35"/>
+    <text x="22" y="38" fill="#c2a4ff" font-family="monospace" font-size="13" font-weight="700">STAGE 01 · CI/CD &amp; OIDC</text>
+    <text x="22" y="72" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">GitHub Actions</text>
+    <text x="22" y="106" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• GitHub OIDC Auth</text>
+    <text x="22" y="134" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• Zero Stored AWS Keys</text>
+    <text x="22" y="162" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• scikit-learn Retrain</text>
+    <text x="22" y="190" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• 4-Stage Release Gate</text>
+  </g>
+
+  <path d="M 326 355 L 358 355" stroke="#c2a4ff" stroke-width="2.5"/>
+  <polygon points="354,348 368,355 354,362" fill="#c2a4ff"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(372, 240)">
+    <rect width="256" height="230" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#c2a4ff" stroke-opacity="0.35"/>
+    <text x="22" y="38" fill="#c2a4ff" font-family="monospace" font-size="13" font-weight="700">STAGE 02 · ARTIFACTS</text>
+    <text x="22" y="72" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Docker + ECR + S3</text>
+    <text x="22" y="106" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• KMS-Encrypted S3</text>
+    <text x="22" y="134" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• Git-SHA Model Tags</text>
+    <text x="22" y="162" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• Container Image Build</text>
+    <text x="22" y="190" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• Immutable Versioning</text>
+  </g>
+
+  <path d="M 634 355 L 666 355" stroke="#c2a4ff" stroke-width="2.5"/>
+  <polygon points="662,348 676,355 662,362" fill="#c2a4ff"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(680, 240)">
+    <rect width="256" height="230" rx="16" fill="#7f40ff" fill-opacity="0.16" stroke="#c2a4ff" stroke-opacity="0.6"/>
+    <text x="22" y="38" fill="#c2a4ff" font-family="monospace" font-size="13" font-weight="700">STAGE 03 · INFRA &amp; API</text>
+    <text x="22" y="72" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Terraform + Lambda</text>
+    <text x="22" y="106" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="15">• API Gateway Endpoint</text>
+    <text x="22" y="134" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="15">• Lambda Container Image</text>
+    <text x="22" y="162" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="15">• Deploy Lock + Audit</text>
+    <text x="22" y="190" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="15">• DynamoDB History</text>
+  </g>
+
+  <path d="M 942 355 L 974 355" stroke="#c2a4ff" stroke-width="2.5"/>
+  <polygon points="970,348 984,355 970,362" fill="#c2a4ff"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(988, 240)">
+    <rect width="228" height="230" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="22" y="38" fill="#c2a4ff" font-family="monospace" font-size="13" font-weight="700">STAGE 04 · OBSERVE</text>
+    <text x="22" y="72" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Grafana + Alerts</text>
+    <text x="22" y="106" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• CloudWatch Alarms</text>
+    <text x="22" y="134" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• P99 Latency &amp; Errors</text>
+    <text x="22" y="162" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• Live Smoke Assertion</text>
+    <text x="22" y="190" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">• Throttle Tracking</text>
+  </g>
+
+  <!-- Bottom Highlight Strip -->
+  <g transform="translate(64, 524)">
+    <rect width="1152" height="132" rx="16" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12"/>
+    <g transform="translate(36, 36)">
+      <text x="0" y="24" fill="#c2a4ff" font-family="system-ui, sans-serif" font-size="34" font-weight="700">80%</text>
+      <text x="0" y="56" fill="#adacac" font-family="system-ui, sans-serif" font-size="15">Random Forest Churn Model Accuracy</text>
+    </g>
+    <line x1="412" y1="24" x2="412" y2="108" stroke="#ffffff" stroke-opacity="0.1"/>
+    <g transform="translate(448, 36)">
+      <text x="0" y="24" fill="#ffffff" font-family="system-ui, sans-serif" font-size="34" font-weight="700">0 Keys</text>
+      <text x="0" y="56" fill="#adacac" font-family="system-ui, sans-serif" font-size="15">Short-Lived OIDC Token Federation</text>
+    </g>
+    <line x1="788" y1="24" x2="788" y2="108" stroke="#ffffff" stroke-opacity="0.1"/>
+    <g transform="translate(824, 36)">
+      <text x="0" y="24" fill="#c2a4ff" font-family="system-ui, sans-serif" font-size="34" font-weight="700">100% IaC</text>
+      <text x="0" y="56" fill="#adacac" font-family="system-ui, sans-serif" font-size="15">Provisioned via Terraform &amp; DynamoDB Audit</text>
+    </g>
+  </g>
+</svg>

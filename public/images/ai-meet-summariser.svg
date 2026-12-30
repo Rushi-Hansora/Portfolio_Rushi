@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b080c"/>
+      <stop offset="50%" stop-color="#170f24"/>
+      <stop offset="100%" stop-color="#0d0912"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="70%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#c2a4ff" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#7f40ff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0b080c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#c2a4ff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg4)"/>
+  <rect width="1280" height="720" fill="url(#grid4)"/>
+  <rect width="1280" height="720" fill="url(#glow4)"/>
+
+  <rect x="64" y="54" width="262" height="36" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#c2a4ff" stroke-opacity="0.35"/>
+  <circle cx="88" cy="72" r="5" fill="#c2a4ff"/>
+  <text x="104" y="77" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">CHROME EXTENSION · MANIFEST V3</text>
+  <text x="1216" y="77" text-anchor="end" fill="#c2a4ff" fill-opacity="0.7" font-family="monospace" font-size="13">EXTENSION WORKFLOW PREVIEW</text>
+
+  <text x="64" y="150" fill="#ffffff" font-family="system-ui, sans-serif" font-size="42" font-weight="700" letter-spacing="-0.5">AI Meet Summariser</text>
+  <text x="64" y="186" fill="#adacac" font-family="system-ui, sans-serif" font-size="20">Local Google Meet caption capture converted into structured Summary, Q&amp;A &amp; Action Items</text>
+
+  <!-- Left: Meet DOM & Observer -->
+  <g transform="translate(64, 236)">
+    <rect width="356" height="404" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#c2a4ff" stroke-opacity="0.35"/>
+    <text x="24" y="40" fill="#c2a4ff" font-family="monospace" font-size="13" font-weight="700">01 · CONTENT SCRIPT</text>
+    <text x="24" y="74" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">MutationObserver</text>
+    <text x="24" y="110" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">Captures live Google Meet CC DOM</text>
+    <text x="24" y="134" fill="#cccccc" font-family="system-ui, sans-serif" font-size="15">turns &amp; persists speaker timeline</text>
+    <rect x="24" y="166" width="308" height="92" rx="10" fill="#0b080c" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="40" y="196" fill="#c2a4ff" font-family="monospace" font-size="13">Speaker · Active Turn</text>
+    <text x="40" y="222" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="14">"Deploy Terraform update after</text>
+    <text x="40" y="242" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="14">smoke tests pass on staging."</text>
+    <rect x="24" y="280" width="308" height="92" rx="10" fill="#0b080c" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="40" y="310" fill="#c2a4ff" font-family="monospace" font-size="13">Chrome Storage API</text>
+    <text x="40" y="336" fill="#adacac" font-family="system-ui, sans-serif" font-size="14">Local transcript persistence &amp;</text>
+    <text x="40" y="356" fill="#adacac" font-family="system-ui, sans-serif" font-size="14">configurable provider API keys</text>
+  </g>
+
+  <path d="M 432 438 L 468 438" stroke="#c2a4ff" stroke-width="2.5"/>
+  <polygon points="464,431 478,438 464,445" fill="#c2a4ff"/>
+
+  <!-- Center: Multi-Provider AI -->
+  <g transform="translate(484, 236)">
+    <rect width="332" height="404" rx="16" fill="#7f40ff" fill-opacity="0.14" stroke="#c2a4ff" stroke-opacity="0.55"/>
+    <text x="24" y="40" fill="#c2a4ff" font-family="monospace" font-size="13" font-weight="700">02 · MULTI-PROVIDER AI</text>
+    <text x="24" y="74" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Unified AI Router</text>
+    <text x="24" y="110" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="15">Retry handling &amp; structured JSON</text>
+    <text x="24" y="134" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="15">response parsing across models:</text>
+
+    <rect x="24" y="166" width="284" height="58" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#c2a4ff" stroke-opacity="0.35"/>
+    <text x="42" y="201" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Google Gemini API</text>
+
+    <rect x="24" y="240" width="284" height="58" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#c2a4ff" stroke-opacity="0.35"/>
+    <text x="42" y="275" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="600">OpenAI API</text>
+
+    <rect x="24" y="314" width="284" height="58" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#c2a4ff" stroke-opacity="0.35"/>
+    <text x="42" y="349" fill="#ffffff" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Hugging Face Inference</text>
+  </g>
+
+  <path d="M 828 438 L 864 438" stroke="#c2a4ff" stroke-width="2.5"/>
+  <polygon points="860,431 874,438 860,445" fill="#c2a4ff"/>
+
+  <!-- Right: Popup Dashboard -->
+  <g transform="translate(880, 236)">
+    <rect width="336" height="404" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="24" y="40" fill="#c2a4ff" font-family="monospace" font-size="13" font-weight="700">03 · POPUP DASHBOARD</text>
+    <text x="24" y="74" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Structured Output</text>
+    <rect x="24" y="106" width="288" height="72" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="40" y="134" fill="#c2a4ff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Executive Summary</text>
+    <text x="40" y="158" fill="#cccccc" font-family="system-ui, sans-serif" font-size="14">Key topics &amp; decisions distilled</text>
+
+    <rect x="24" y="192" width="288" height="72" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="40" y="220" fill="#c2a4ff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Extracted Q&amp;A</text>
+    <text x="40" y="244" fill="#cccccc" font-family="system-ui, sans-serif" font-size="14">Questions &amp; answers resolved</text>
+
+    <rect x="24" y="278" width="288" height="94" rx="10" fill="#c2a4ff" fill-opacity="0.14" stroke="#c2a4ff" stroke-opacity="0.45"/>
+    <text x="40" y="308" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Action Items + Export</text>
+    <text x="40" y="332" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="14">One-click Clipboard Copy &amp;</text>
+    <text x="40" y="352" fill="#eae5ec" font-family="system-ui, sans-serif" font-size="14">Downloadable Markdown (.md)</text>
+  </g>
+</svg>
