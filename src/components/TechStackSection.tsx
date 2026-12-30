@@ -8,121 +8,116 @@ import {
   Layout,
 } from "@phosphor-icons/react";
 import { ScrollReveal } from "./ScrollReveal";
-import { TechBackdrop3D } from "./TechBackdrop3D";
 import { TechIcon } from "./TechIcons";
 
-interface SkillItem {
+interface SkillCardItem {
   name: string;
+  role: string;
   iconKey: string;
 }
 
-interface SkillCategory {
+interface SkillDomain {
   id: string;
+  index: string;
   title: string;
   subtitle: string;
-  filterGroup: "Cloud & DevOps" | "Full Stack" | "Languages & AI";
   icon: "cloud" | "gauge" | "layout" | "database" | "code" | "ai";
-  wide?: boolean;
-  skills: SkillItem[];
+  skills: SkillCardItem[];
 }
 
-const CATEGORIES: SkillCategory[] = [
+const DOMAINS: SkillDomain[] = [
   {
-    id: "cloud-devops",
-    title: "Cloud & DevOps",
-    subtitle: "Infrastructure as code, containers, and automated release pipelines",
-    filterGroup: "Cloud & DevOps",
+    id: "devops-cloud",
+    index: "01",
+    title: "DevOps & Cloud",
+    subtitle: "Cloud infrastructure, containers, GitOps, and automated CI/CD pipelines",
     icon: "cloud",
-    wide: true,
     skills: [
-      { name: "AWS", iconKey: "aws" },
-      { name: "Docker", iconKey: "docker" },
-      { name: "Kubernetes", iconKey: "kubernetes" },
-      { name: "Terraform", iconKey: "terraform" },
-      { name: "GitHub Actions", iconKey: "actions" },
-      { name: "Argo CD", iconKey: "argocd" },
-      { name: "Helm", iconKey: "helm" },
-      { name: "Cloudflare", iconKey: "cloudflare" },
+      { name: "AWS", role: "Cloud Platform", iconKey: "aws" },
+      { name: "Docker", role: "Containers", iconKey: "docker" },
+      { name: "Kubernetes", role: "Orchestration", iconKey: "kubernetes" },
+      { name: "Terraform", role: "Infra as Code", iconKey: "terraform" },
+      { name: "GitHub Actions", role: "CI/CD Pipelines", iconKey: "actions" },
+      { name: "Argo CD", role: "GitOps Delivery", iconKey: "argocd" },
+      { name: "Helm", role: "K8s Charts", iconKey: "helm" },
+      { name: "Cloudflare", role: "R2 Object Storage", iconKey: "cloudflare" },
     ],
   },
   {
-    id: "observability-os",
-    title: "Observability & OS",
-    subtitle: "Monitoring, load testing, and shell automation",
-    filterGroup: "Cloud & DevOps",
+    id: "monitoring-os",
+    index: "02",
+    title: "Monitoring & OS",
+    subtitle: "Observability, load testing, Linux systems, and shell scripting",
     icon: "gauge",
     skills: [
-      { name: "Prometheus", iconKey: "prometheus" },
-      { name: "Grafana", iconKey: "grafana" },
-      { name: "Linux", iconKey: "linux" },
-      { name: "Bash", iconKey: "bash" },
-      { name: "k6", iconKey: "k6" },
+      { name: "Prometheus", role: "Metrics", iconKey: "prometheus" },
+      { name: "Grafana", role: "Dashboards", iconKey: "grafana" },
+      { name: "Linux", role: "Operating System", iconKey: "linux" },
+      { name: "Bash", role: "Shell Scripting", iconKey: "bash" },
+      { name: "k6", role: "Load Testing", iconKey: "k6" },
     ],
   },
   {
-    id: "frontend-ui",
-    title: "Frontend & UI",
-    subtitle: "Responsive interfaces and client side state management",
-    filterGroup: "Full Stack",
+    id: "frontend",
+    index: "03",
+    title: "Frontend",
+    subtitle: "Responsive interfaces, component systems, and server state management",
     icon: "layout",
     skills: [
-      { name: "React.js", iconKey: "react" },
-      { name: "Tailwind CSS", iconKey: "tailwind" },
-      { name: "Material UI", iconKey: "mui" },
-      { name: "TanStack Query", iconKey: "tanstack" },
-      { name: "HTML5", iconKey: "html" },
-      { name: "CSS3", iconKey: "css" },
+      { name: "React.js", role: "UI Library", iconKey: "react" },
+      { name: "Tailwind CSS", role: "Utility Styling", iconKey: "tailwind" },
+      { name: "Material UI", role: "UI Components", iconKey: "mui" },
+      { name: "TanStack Query", role: "Data Fetching", iconKey: "tanstack" },
+      { name: "HTML5", role: "Markup", iconKey: "html" },
+      { name: "CSS3", role: "Styling", iconKey: "css" },
     ],
   },
   {
     id: "backend-data",
+    index: "04",
     title: "Backend & Data",
-    subtitle: "RESTful APIs, relational stores, NoSQL, and Redis caching",
-    filterGroup: "Full Stack",
+    subtitle: "RESTful APIs, relational and NoSQL databases, and Redis caching",
     icon: "database",
     skills: [
-      { name: "Node.js", iconKey: "nodejs" },
-      { name: "Express.js", iconKey: "express" },
-      { name: "MongoDB", iconKey: "mongodb" },
-      { name: "MySQL", iconKey: "mysql" },
-      { name: "Redis", iconKey: "redis" },
-      { name: "SQL", iconKey: "sql" },
+      { name: "Node.js", role: "JS Runtime", iconKey: "nodejs" },
+      { name: "Express.js", role: "API Framework", iconKey: "express" },
+      { name: "MongoDB", role: "NoSQL Database", iconKey: "mongodb" },
+      { name: "MySQL", role: "Relational DB", iconKey: "mysql" },
+      { name: "Redis", role: "Cache & Sessions", iconKey: "redis" },
+      { name: "SQL", role: "Data Querying", iconKey: "sql" },
     ],
   },
   {
     id: "languages-ml",
+    index: "05",
     title: "Languages & ML",
-    subtitle: "Core programming languages and churn modeling stack",
-    filterGroup: "Languages & AI",
+    subtitle: "Core programming languages and machine learning modeling",
     icon: "code",
     skills: [
-      { name: "Python", iconKey: "python" },
-      { name: "Java", iconKey: "java" },
-      { name: "JavaScript", iconKey: "javascript" },
-      { name: "scikit-learn", iconKey: "sklearn" },
+      { name: "Python", role: "Scripting & ML", iconKey: "python" },
+      { name: "Java", role: "Core & OOP", iconKey: "java" },
+      { name: "JavaScript", role: "Web Language", iconKey: "javascript" },
+      { name: "scikit-learn", role: "ML Modeling", iconKey: "sklearn" },
     ],
   },
   {
-    id: "ai-tooling",
-    title: "AI APIs & Tooling",
-    subtitle: "Model providers, version control, and API validation",
-    filterGroup: "Languages & AI",
+    id: "ai-tools",
+    index: "06",
+    title: "AI APIs & Tools",
+    subtitle: "Model provider APIs, version control, and API validation",
     icon: "ai",
     skills: [
-      { name: "Gemini API", iconKey: "gemini" },
-      { name: "OpenAI", iconKey: "openai" },
-      { name: "Hugging Face", iconKey: "huggingface" },
-      { name: "Git", iconKey: "git" },
-      { name: "GitHub", iconKey: "github" },
-      { name: "Postman", iconKey: "postman" },
+      { name: "Gemini API", role: "Google AI", iconKey: "gemini" },
+      { name: "OpenAI", role: "LLM API", iconKey: "openai" },
+      { name: "Hugging Face", role: "Inference", iconKey: "huggingface" },
+      { name: "Git", role: "Version Control", iconKey: "git" },
+      { name: "GitHub", role: "Collaboration", iconKey: "github" },
+      { name: "Postman", role: "API Testing", iconKey: "postman" },
     ],
   },
 ];
 
-const FILTERS = ["All", "Cloud & DevOps", "Full Stack", "Languages & AI"] as const;
-type FilterOption = (typeof FILTERS)[number];
-
-const renderCategoryIcon = (icon: SkillCategory["icon"]) => {
+const renderDomainIcon = (icon: SkillDomain["icon"]) => {
   switch (icon) {
     case "cloud":
       return <CloudArrowUp size={20} weight="duotone" />;
@@ -140,23 +135,14 @@ const renderCategoryIcon = (icon: SkillCategory["icon"]) => {
 };
 
 export const TechStackSection: React.FC = () => {
-  const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
+  const [selectedDomain, setSelectedDomain] = useState<string>("all");
 
-  const visibleCategories = useMemo(
+  const visibleDomains = useMemo(
     () =>
-      activeFilter === "All"
-        ? CATEGORIES
-        : CATEGORIES.filter((cat) => cat.filterGroup === activeFilter),
-    [activeFilter]
-  );
-
-  const marqueeRowA = useMemo(
-    () => CATEGORIES.slice(0, 3).flatMap((c) => c.skills),
-    []
-  );
-  const marqueeRowB = useMemo(
-    () => CATEGORIES.slice(3).flatMap((c) => c.skills),
-    []
+      selectedDomain === "all"
+        ? DOMAINS
+        : DOMAINS.filter((d) => d.id === selectedDomain),
+    [selectedDomain]
   );
 
   const handleSpotlight = (e: React.MouseEvent<HTMLElement>) => {
@@ -167,104 +153,98 @@ export const TechStackSection: React.FC = () => {
 
   return (
     <section className="techstack-section" aria-label="Tech Stack">
-      <TechBackdrop3D />
-
       <div className="techstack-content">
         <ScrollReveal variant="blur" duration={800}>
           <p className="caption-3 techstack-eyebrow">TECHNICAL ARSENAL</p>
           <h2 className="techstack-heading">TECH STACK</h2>
           <p className="body-3 techstack-subtitle">
-            Grouped across cloud infrastructure, observability, full stack platforms, and AI APIs.
+            Each tool has its own card organized cleanly under its primary engineering domain.
           </p>
         </ScrollReveal>
 
-        <ScrollReveal variant="up" delay={100} duration={700}>
+        <ScrollReveal variant="up" delay={90} duration={650}>
           <div
             className="tech-filter-bar"
             role="group"
-            aria-label="Filter tech stack categories"
+            aria-label="Filter skills by domain"
           >
-            {FILTERS.map((tab) => (
+            <button
+              type="button"
+              className={`tech-filter-btn button-sm ${
+                selectedDomain === "all" ? "is-active" : ""
+              }`}
+              onClick={() => setSelectedDomain("all")}
+              aria-pressed={selectedDomain === "all"}
+              data-cursor="disable"
+            >
+              All Domains
+            </button>
+            {DOMAINS.map((domain) => (
               <button
-                key={tab}
+                key={domain.id}
                 type="button"
                 className={`tech-filter-btn button-sm ${
-                  activeFilter === tab ? "is-active" : ""
+                  selectedDomain === domain.id ? "is-active" : ""
                 }`}
-                onClick={() => setActiveFilter(tab)}
-                aria-pressed={activeFilter === tab}
+                onClick={() => setSelectedDomain(domain.id)}
+                aria-pressed={selectedDomain === domain.id}
                 data-cursor="disable"
               >
-                {tab}
+                {domain.title}
               </button>
             ))}
           </div>
         </ScrollReveal>
 
-        <div className="tech-bento-grid">
-          {visibleCategories.map((cat, idx) => (
-            <ScrollReveal
-              key={`${activeFilter}-${cat.id}`}
-              variant="up"
-              delay={idx * 85}
-              duration={720}
-              className={cat.wide && activeFilter === "All" ? "tech-bento-wide" : ""}
-            >
-              <article
-                className="tech-bento-card spotlight-card"
-                onMouseMove={handleSpotlight}
-              >
-                <div className="tech-bento-header">
-                  <div className="tech-bento-title-wrap">
-                    <span className="tech-bento-icon" aria-hidden="true">
-                      {renderCategoryIcon(cat.icon)}
+        <div className="skill-domains-list">
+          {visibleDomains.map((domain) => (
+            <div key={`${selectedDomain}-${domain.id}`} className="skill-domain-group">
+              <ScrollReveal variant="left" duration={680}>
+                <div className="skill-domain-header">
+                  <div className="skill-domain-title-row">
+                    <span className="skill-domain-icon" aria-hidden="true">
+                      {renderDomainIcon(domain.icon)}
                     </span>
                     <div>
-                      <h3 className="title-1">{cat.title}</h3>
-                      <p className="caption-2 tech-bento-sub">{cat.subtitle}</p>
+                      <div className="skill-domain-label-line">
+                        <span className="skill-domain-index caption-3">{domain.index}</span>
+                        <h3 className="heading-6">{domain.title}</h3>
+                      </div>
+                      <p className="caption-2 skill-domain-sub">{domain.subtitle}</p>
                     </div>
                   </div>
                   <span className="tech-count-badge caption-4">
-                    {String(cat.skills.length).padStart(2, "0")}
+                    {String(domain.skills.length).padStart(2, "0")} SKILLS
                   </span>
                 </div>
+              </ScrollReveal>
 
-                <div className="tech-chip-grid">
-                  {cat.skills.map((skill) => (
-                    <div key={skill.name} className="tech-pill">
-                      <span className="tech-pill-icon">
-                        <TechIcon iconKey={skill.iconKey} size={20} />
+              <div className="skill-cards-grid">
+                {domain.skills.map((skill, sIdx) => (
+                  <ScrollReveal
+                    key={skill.name}
+                    variant="up"
+                    delay={Math.min(sIdx * 55, 340)}
+                    duration={620}
+                  >
+                    <article
+                      className="skill-card spotlight-card"
+                      onMouseMove={handleSpotlight}
+                    >
+                      <span className="skill-card-icon-box" aria-hidden="true">
+                        <TechIcon iconKey={skill.iconKey} size={24} />
                       </span>
-                      <span className="caption-1 tech-pill-label">{skill.name}</span>
-                    </div>
-                  ))}
-                </div>
-              </article>
-            </ScrollReveal>
+                      <div className="skill-card-text">
+                        <h4 className="body-4 skill-card-name">{skill.name}</h4>
+                        <p className="caption-5 skill-card-role">{skill.role}</p>
+                      </div>
+                    </article>
+                  </ScrollReveal>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
-
-        {/* Dual Opposing Smooth Marquee Ribbons */}
-        <ScrollReveal variant="up" delay={140} duration={750}>
-          <div className="tech-marquee-band" aria-hidden="true">
-            <div className="tech-marquee-track">
-              {[...marqueeRowA, ...marqueeRowA].map((skill, idx) => (
-                <span key={`a-${idx}`} className="tech-marquee-pill caption-4">
-                  <TechIcon iconKey={skill.iconKey} size={16} />
-                  <span>{skill.name}</span>
-                </span>
-              ))}
-            </div>
-            <div className="tech-marquee-track is-reverse">
-              {[...marqueeRowB, ...marqueeRowB].map((skill, idx) => (
-                <span key={`b-${idx}`} className="tech-marquee-pill caption-4">
-                  <TechIcon iconKey={skill.iconKey} size={16} />
-                  <span>{skill.name}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );
