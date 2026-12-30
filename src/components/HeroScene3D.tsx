@@ -38,23 +38,23 @@ export const HeroScene3D: React.FC<HeroScene3DProps> = ({ stageProgressRef }) =>
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
     camera.position.set(0, 0.65, 5.2);
 
-    // Studio & rim lighting matching reference #C8BFFF / #c2a4ff mood
-    const ambientLight = new THREE.AmbientLight(0xd9cff0, 0.72);
+    // Studio & rim lighting tuned for Carbon & Signal Red (#ff4d2d / #ffb8a6)
+    const ambientLight = new THREE.AmbientLight(0xe8e4dc, 0.72);
     scene.add(ambientLight);
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
     keyLight.position.set(2.5, 4.2, 4.5);
     scene.add(keyLight);
 
-    const rimLightLeft = new THREE.PointLight(0xaa42ff, 8, 12);
+    const rimLightLeft = new THREE.PointLight(0xe84122, 8, 12);
     rimLightLeft.position.set(-2.4, 1.9, -2.0);
     scene.add(rimLightLeft);
 
-    const rimLightRight = new THREE.PointLight(0xc2a4ff, 6, 12);
+    const rimLightRight = new THREE.PointLight(0xff4d2d, 6, 12);
     rimLightRight.position.set(2.2, 1.7, -1.8);
     scene.add(rimLightRight);
 
-    const screenLight = new THREE.PointLight(0xc8bfff, 0, 5.5);
+    const screenLight = new THREE.PointLight(0xffb8a6, 0, 5.5);
     screenLight.position.set(0, 0.2, 0.9);
     scene.add(screenLight);
 
@@ -64,43 +64,43 @@ export const HeroScene3D: React.FC<HeroScene3DProps> = ({ stageProgressRef }) =>
 
     // Materials
     const skinMat = new THREE.MeshStandardMaterial({
-      color: 0xe6e0ec,
+      color: 0xedebe6,
       roughness: 0.42,
       metalness: 0.05,
     });
     const hairMat = new THREE.MeshStandardMaterial({
-      color: 0x16121c,
+      color: 0x18181b,
       roughness: 0.65,
       metalness: 0.12,
     });
     const torsoMat = new THREE.MeshStandardMaterial({
-      color: 0xd8d1e2,
+      color: 0xd4d2cd,
       roughness: 0.55,
       metalness: 0.04,
     });
     const eyeWhiteMat = new THREE.MeshStandardMaterial({
-      color: 0xfbf9ff,
+      color: 0xf8f7f4,
       roughness: 0.2,
     });
     const irisMat = new THREE.MeshStandardMaterial({
-      color: 0x3b235e,
-      emissive: 0x7f40ff,
+      color: 0x992612,
+      emissive: 0xc93218,
       emissiveIntensity: 0.45,
       roughness: 0.2,
     });
     const deskMat = new THREE.MeshStandardMaterial({
-      color: 0x1b1523,
+      color: 0x1c1c1f,
       roughness: 0.4,
       metalness: 0.35,
     });
     const screenFrameMat = new THREE.MeshStandardMaterial({
-      color: 0x120d19,
+      color: 0x121214,
       roughness: 0.3,
       metalness: 0.5,
     });
     const screenGlowMat = new THREE.MeshStandardMaterial({
-      color: 0x241935,
-      emissive: 0xc8bfff,
+      color: 0x2a1815,
+      emissive: 0xffb8a6,
       emissiveIntensity: 0.08,
       roughness: 0.15,
     });
@@ -226,7 +226,7 @@ export const HeroScene3D: React.FC<HeroScene3DProps> = ({ stageProgressRef }) =>
 
     const backScreenLogo = new THREE.Mesh(
       new THREE.RingGeometry(0.08, 0.12, 24),
-      new THREE.MeshBasicMaterial({ color: 0xc2a4ff, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: 0xff4d2d, side: THREE.DoubleSide })
     );
     backScreenLogo.position.z = 0.036;
     monitorGroup.add(backScreenLogo);
@@ -240,11 +240,11 @@ export const HeroScene3D: React.FC<HeroScene3DProps> = ({ stageProgressRef }) =>
 
     const orbitRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.55, 0.01, 12, 84),
-      new THREE.MeshBasicMaterial({ color: 0xc2a4ff, transparent: true, opacity: 0.36 })
+      new THREE.MeshBasicMaterial({ color: 0xff4d2d, transparent: true, opacity: 0.36 })
     );
     orbitGroup.add(orbitRing);
 
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xfb8dff });
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xff7a59 });
     [0, (Math.PI * 2) / 3, (Math.PI * 4) / 3].forEach((angle) => {
       const node = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 12), nodeMat);
       node.position.set(Math.cos(angle) * 1.55, Math.sin(angle) * 1.55, 0);

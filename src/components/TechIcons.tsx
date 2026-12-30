@@ -44,7 +44,7 @@ const COLORS: Record<string, string> = {
 };
 
 export const TechIcon: React.FC<TechIconProps> = ({ iconKey, size = 30 }) => {
-  const color = COLORS[iconKey] || "#c2a4ff";
+  const color = COLORS[iconKey] || "#ff4d2d";
 
   switch (iconKey) {
     case "aws":

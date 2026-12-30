@@ -335,10 +335,10 @@ export const Play: React.FC = () => {
           <section className="chat-panel" aria-label="Talk with Rushi Resume Assistant">
           <div className="chat-panel-header">
             <span className="title-3" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-              <ChatCircleDots size={18} weight="bold" color="#c2a4ff" />
+              <ChatCircleDots size={18} weight="bold" color="#ff4d2d" />
               <span>Talk with me</span>
             </span>
-            <span className="caption-4" style={{ color: "#c2a4ff" }}>
+            <span className="caption-4" style={{ color: "#ff4d2d" }}>
               Resume Q&amp;A
             </span>
           </div>
@@ -415,7 +415,7 @@ export const Play: React.FC = () => {
                 />
                 <div>
                   <div className="body-4">{PROFILE.fullName}</div>
-                  <div className="caption-5" style={{ color: "#c2a4ff" }}>
+                  <div className="caption-5" style={{ color: "#ff4d2d" }}>
                     Bot Opponent (Black)
                   </div>
                 </div>
@@ -450,7 +450,7 @@ export const Play: React.FC = () => {
                     {showRank && (
                       <span
                         className="chess-coord-rank"
-                        style={{ color: cell.isLight ? "#3a2a54" : "#e5dcf5" }}
+                        style={{ color: cell.isLight ? "#232326" : "#e8e4dc" }}
                       >
                         {cell.rank}
                       </span>
@@ -458,7 +458,7 @@ export const Play: React.FC = () => {
                     {showFile && (
                       <span
                         className="chess-coord-file"
-                        style={{ color: cell.isLight ? "#3a2a54" : "#e5dcf5" }}
+                        style={{ color: cell.isLight ? "#232326" : "#e8e4dc" }}
                       >
                         {cell.file}
                       </span>
@@ -467,7 +467,7 @@ export const Play: React.FC = () => {
                       <span
                         className={isLast ? "chess-piece-pop" : undefined}
                         style={{
-                          color: piece?.color === "w" ? "#ffffff" : "#150e1f",
+                          color: piece?.color === "w" ? "#ffffff" : "#141416",
                           textShadow:
                             piece?.color === "w"
                               ? "0 1px 3px rgba(0,0,0,0.65)"
@@ -491,7 +491,7 @@ export const Play: React.FC = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    background: "rgba(194,164,255,0.2)",
+                    background: "rgba(255, 77, 45, 0.2)",
                     fontSize: 12,
                     fontWeight: 700,
                   }}
@@ -505,19 +505,19 @@ export const Play: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <span className="caption-4" style={{ color: "#c2a4ff" }}>
+              <span className="caption-4" style={{ color: "#ff4d2d" }}>
                 {game.inCheck() ? "Check" : "Tap piece to move"}
               </span>
             </div>
           </div>
 
           <aside className="chess-sidebar" aria-label="Chess Move Log and Controls">
-            <div className="caption-3" style={{ letterSpacing: 1.4, color: "#c2a4ff" }}>
+            <div className="caption-3" style={{ letterSpacing: 1.4, color: "#ff4d2d" }}>
               MOVES
             </div>
             <div className="moves-log">
               {movePairs.length === 0 ? (
-                <span style={{ color: "#8a8393" }}>Make an opening move...</span>
+                <span style={{ color: "#8c8c94" }}>Make an opening move...</span>
               ) : (
                 movePairs.map((pair) => (
                   <div key={pair.moveNum}>

@@ -22,7 +22,7 @@ export const AmbientParticles: React.FC = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const palette = ["194, 164, 255", "234, 229, 236", "127, 64, 255", "251, 141, 255"];
+    const palette = ["255, 77, 45", "244, 243, 240", "201, 50, 24", "255, 122, 89"];
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 

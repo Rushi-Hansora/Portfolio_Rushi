@@ -28,7 +28,7 @@ export const TechBackdrop3D: React.FC = () => {
 
     const coneGeo = new THREE.ConeGeometry(3.4, 3.6, 28, 12, true);
     const wireframeMat = new THREE.MeshBasicMaterial({
-      color: 0xc2a4ff,
+      color: 0xff4d2d,
       wireframe: true,
       transparent: true,
       opacity: 0.22,

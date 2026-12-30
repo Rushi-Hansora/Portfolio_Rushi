@@ -247,7 +247,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               height="104"
               rx="52"
               fill="none"
-              stroke="rgba(11, 8, 12, 0.1)"
+              stroke="rgba(11, 11, 12, 0.1)"
               strokeWidth="2"
             />
             <rect
@@ -265,9 +265,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             />
             <defs>
               <linearGradient id="loaderRingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#7f40ff" />
-                <stop offset="55%" stopColor="#c2a4ff" />
-                <stop offset="100%" stopColor="#fb8dff" />
+                <stop offset="0%" stopColor="#c93218" />
+                <stop offset="55%" stopColor="#ff4d2d" />
+                <stop offset="100%" stopColor="#ff8566" />
               </linearGradient>
             </defs>
           </svg>
