@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Medal } from "@phosphor-icons/react";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { CERTIFICATIONS, PROFILE, PROJECTS } from "../data/portfolioData";
@@ -9,18 +9,6 @@ type FilterType = (typeof FILTERS)[number];
 
 export const MyWorks: React.FC = () => {
   const [filter, setFilter] = useState<FilterType>("All");
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.hash) {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target) {
-        window.setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
-        return;
-      }
-    }
-    window.scrollTo({ top: 0 });
-  }, [location.hash]);
 
   const handleCardSpotlight = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();

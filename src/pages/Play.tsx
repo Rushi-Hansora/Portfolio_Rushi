@@ -343,7 +343,7 @@ export const Play: React.FC = () => {
             </span>
           </div>
 
-          <div className="chat-messages">
+          <div className="chat-messages" data-lenis-prevent>
             {messages.map((msg, i) => (
               <div
                 key={i}
@@ -515,7 +515,7 @@ export const Play: React.FC = () => {
             <div className="caption-3" style={{ letterSpacing: 1.4, color: "#ff4d2d" }}>
               MOVES
             </div>
-            <div className="moves-log">
+            <div className="moves-log" data-lenis-prevent>
               {movePairs.length === 0 ? (
                 <span style={{ color: "#8c8c94" }}>Make an opening move...</span>
               ) : (

@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import { ArrowRight, ArrowUp, ArrowUpRight, CaretDown } from "@phosphor-icons/react";
 import {
   PROFILE,
@@ -12,6 +11,7 @@ import {
 } from "../data/portfolioData";
 import { HeroScene3D } from "../components/HeroScene3D";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { useLenis } from "../components/SmoothScroll";
 import { TaglineReveal } from "../components/TaglineReveal";
 import { TechStackSection } from "../components/TechStackSection";
 
@@ -30,6 +30,7 @@ export const Home: React.FC<HomeProps> = ({ isReady = true }) => {
   const workTrackRef = useRef<HTMLDivElement | null>(null);
 
   const [activeWhatCard, setActiveWhatCard] = useState<string>(WHAT_I_DO_CARDS[0].id);
+  const { scrollTo } = useLenis();
   const [showScrollCue, setShowScrollCue] = useState(true);
   const [reducedMotion, setReducedMotion] = useState<boolean>(
     () => document.documentElement.getAttribute("data-motion") === "reduced"
@@ -58,21 +59,6 @@ export const Home: React.FC<HomeProps> = ({ isReady = true }) => {
 
   useEffect(() => {
     const isReduced = document.documentElement.getAttribute("data-motion") === "reduced";
-    let lenis: Lenis | null = null;
-    let tickerFn: ((time: number) => void) | null = null;
-
-    if (!isReduced) {
-      lenis = new Lenis({
-        duration: 1.15,
-        smoothWheel: true,
-      });
-      lenis.on("scroll", ScrollTrigger.update);
-      tickerFn = (time: number) => {
-        lenis?.raf(time * 1000);
-      };
-      gsap.ticker.add(tickerFn);
-      gsap.ticker.lagSmoothing(0);
-    }
 
     const ctx = gsap.context(() => {
       if (stageRef.current) {
@@ -132,8 +118,6 @@ export const Home: React.FC<HomeProps> = ({ isReady = true }) => {
 
     return () => {
       ctx.revert();
-      if (tickerFn) gsap.ticker.remove(tickerFn);
-      lenis?.destroy();
     };
   }, []);
 
@@ -182,11 +166,11 @@ export const Home: React.FC<HomeProps> = ({ isReady = true }) => {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollTo(0, { duration: 1.25 });
   };
 
   const scrollToAbout = () => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+    scrollTo("#about", { offset: -20, duration: 1.15 });
   };
 
   const aboutPills = [

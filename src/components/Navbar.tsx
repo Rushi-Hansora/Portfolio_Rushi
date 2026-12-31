@@ -1,6 +1,7 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { PROFILE } from "../data/portfolioData";
+import { useLenis } from "./SmoothScroll";
 
 interface NavbarProps {
   onSectionScroll?: (sectionId: string) => void;
@@ -9,6 +10,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onSectionScroll }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { scrollTo } = useLenis();
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     e.preventDefault();
@@ -16,11 +18,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionScroll }) => {
       navigate("/");
       window.setTimeout(() => {
         if (sectionId === "top") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          scrollTo(0, { duration: 1.1 });
         } else {
-          document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+          scrollTo(`#${sectionId}`, { offset: -20, duration: 1.2 });
         }
-      }, 120);
+      }, 150);
       return;
     }
 
@@ -30,9 +32,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionScroll }) => {
     }
 
     if (sectionId === "top") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollTo(0, { duration: 1.1 });
     } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      scrollTo(`#${sectionId}`, { offset: -20, duration: 1.2 });
     }
   };
 

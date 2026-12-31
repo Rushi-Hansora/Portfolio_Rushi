@@ -5,6 +5,7 @@ import { CustomCursor } from "./components/CustomCursor";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { Navbar } from "./components/Navbar";
 import { ScrollProgress } from "./components/ScrollProgress";
+import { SmoothScrollProvider } from "./components/SmoothScroll";
 import { SocialOverlay } from "./components/SocialOverlay";
 import { Home } from "./pages/Home";
 import { MyWorks } from "./pages/MyWorks";
@@ -18,7 +19,7 @@ const AppContent: React.FC = () => {
   const handleLoaded = useCallback(() => setLoaded(true), []);
 
   return (
-    <>
+    <SmoothScrollProvider isReady={loaded}>
       {!loaded && <LoadingScreen onComplete={handleLoaded} />}
       <AmbientParticles />
       <ScrollProgress />
@@ -32,7 +33,7 @@ const AppContent: React.FC = () => {
         <Route path="/play" element={<Play />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </>
+    </SmoothScrollProvider>
   );
 };
 
